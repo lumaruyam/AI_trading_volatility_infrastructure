@@ -1,0 +1,63 @@
+# Scenario grid configuration
+# Version-controlled — never leave as a mutable notebook cell.
+# The scenario definition is part of data lineage.
+version: "1.0"
+
+scenarios:
+  # Spot moves
+  - scenario_id: spot_dn_10
+    spot_shift_pct: -0.10
+    vol_shift_abs: 0.0
+    time_roll_days: 0
+    description: "Spot down 10%, vol unchanged"
+
+  - scenario_id: spot_dn_5
+    spot_shift_pct: -0.05
+    vol_shift_abs: 0.0
+    time_roll_days: 0
+    description: "Spot down 5%, vol unchanged"
+
+  - scenario_id: spot_up_5
+    spot_shift_pct: 0.05
+    vol_shift_abs: 0.0
+    time_roll_days: 0
+    description: "Spot up 5%, vol unchanged"
+
+  - scenario_id: spot_up_10
+    spot_shift_pct: 0.10
+    vol_shift_abs: 0.0
+    time_roll_days: 0
+    description: "Spot up 10%, vol unchanged"
+
+  # Vol moves
+  - scenario_id: vol_up_5pts
+    spot_shift_pct: 0.0
+    vol_shift_abs: 0.05
+    time_roll_days: 0
+    description: "Vol up 5 percentage points"
+
+  - scenario_id: vol_dn_5pts
+    spot_shift_pct: 0.0
+    vol_shift_abs: -0.05
+    time_roll_days: 0
+    description: "Vol down 5 percentage points"
+
+  # Combined stress
+  - scenario_id: crash_scenario
+    spot_shift_pct: -0.15
+    vol_shift_abs: 0.10
+    time_roll_days: 0
+    description: "Crash: spot down 15% + vol up 10pts"
+
+  - scenario_id: melt_up
+    spot_shift_pct: 0.10
+    vol_shift_abs: -0.05
+    time_roll_days: 0
+    description: "Melt-up: spot up 10% + vol down 5pts"
+
+  # Time decay
+  - scenario_id: theta_1d
+    spot_shift_pct: 0.0
+    vol_shift_abs: 0.0
+    time_roll_days: 1
+    description: "1 day time roll, no market moves"
